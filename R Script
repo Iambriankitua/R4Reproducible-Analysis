@@ -1,0 +1,65 @@
+# Install and load required packages
+install.packages("tidyverse")   # if not already installed
+library(tidyverse)
+
+# Load gapminder data
+install.packages("gapminder")   # if needed
+library(gapminder)
+
+# Inspect data
+head(gapminder)
+
+# 1. Scatter plot: GDP per capita vs Life Expectancy
+ggplot(gapminder, aes(x = gdpPercap, y = lifeExp)) +
+  geom_point(alpha = 0.5) +
+  scale_x_log10() +
+  labs(
+    title = "GDP per Capita vs Life Expectancy",
+    x = "GDP per Capita (log scale)",
+    y = "Life Expectancy"
+  ) +
+  theme_minimal()
+
+# 2. Line plot: Life Expectancy over Time by Continent
+ggplot(gapminder, aes(x = year, y = lifeExp, color = continent)) +
+  stat_summary(fun = mean, geom = "line", size = 1.2) +
+  labs(
+    title = "Average Life Expectancy by Continent",
+    x = "Year",
+    y = "Life Expectancy"
+  ) +
+  theme_bw()
+
+# 3. Faceted plot: Individual countries
+ggplot(gapminder, aes(x = year, y = lifeExp)) +
+  geom_line(aes(group = country), alpha = 0.2) +
+  facet_wrap(~ continent) +
+  labs(title = "Life Expectancy Trends by Continent") +
+  theme_light()
+---
+title: "Gapminder Analysis Report"
+author: "Your Name"
+output: html_document
+---
+
+## Introduction
+
+This report explores trends in life expectancy using the gapminder dataset.
+
+```{r setup, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(gapminder)
+summary(gapminder$lifeExp)
+gapminder %>%
+  group_by(continent) %>%
+  summarise(mean_lifeExp = mean(lifeExp))
+ggplot(gapminder, aes(x = year, y = lifeExp, color = continent)) +
+  stat_summary(fun = mean, geom = "line", size = 1.2) +
+  theme_minimal()
+
+To generate the report:
+
+```r
+install.packages("rmarkdown")   # if needed
+library(rmarkdown)
+render("gapminder_report.Rmd")
